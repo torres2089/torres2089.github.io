@@ -2,10 +2,6 @@
    SIDEBAR
    ========================================================================== */
 
-/*
-   Default
-   ========================================================================== */
-
 .sidebar {
   -webkit-transform: translate3d(0, 0 , 0);
           transform: translate3d(0, 0 , 0);
@@ -18,9 +14,6 @@
   }
 
   @media screen and (min-width: $sidebar-screen-min-width) {
-    height: auto;                   // sin altura fija: se ve completa
-    overflow-y: visible;            // sin scroll interno
-    position: relative;             // se desplaza con la página
     padding-top: 1em;
   }
 
@@ -144,8 +137,6 @@
   display: table-cell;
   vertical-align: top;
   width: 36px;
-  // set width only, for non-square avatars
-  // height: 36px;
 
   @include breakpoint($large) {
     display: block;
@@ -154,7 +145,7 @@
   }
 
   img {
-    max-width: 130px;               // antes 175px
+    max-width: 130px;
     border-radius: 50%;
 
     @include breakpoint($large) {
@@ -183,7 +174,7 @@
   margin: 0;
 
   @include breakpoint($large) {
-    margin-top: 6px;                // antes 10px
+    margin-top: 6px;
     margin-bottom: 6px;
   }
 }
@@ -212,8 +203,8 @@
   margin: 0;
 
   @include breakpoint($large) {
-    margin-top: 6px;                // antes 10px
-    margin-bottom: 10px;            // antes 20px
+    margin-top: 6px;
+    margin-bottom: 10px;
   }
 }
 
@@ -223,7 +214,6 @@
   vertical-align: middle;
   font-family: $sans-serif;
   z-index: 10;
-  position: relative;
   cursor: pointer;
 
   li:last-child {
@@ -309,16 +299,41 @@
 
   a {
     display: block;
-    margin-bottom: 2px;             // antes 5px
+    margin-bottom: 2px;
     padding-right: 5px;
-    padding-top: 1px;               // antes 2px
+    padding-top: 1px;
     padding-bottom: 1px;
     color: inherit;
-    font-size: $type-size-6;        // antes $type-size-5
+    font-size: $type-size-6;
     text-decoration: none;
 
     &:hover {
       text-decoration: underline;
     }
   }
+}
+
+/* ==========================================================================
+   ARREGLO: sidebar sticky con scroll interno + footer no fijo
+   ========================================================================== */
+
+@media screen and (min-width: 1024px) {
+  .sidebar.sticky {
+    position: sticky !important;
+    top: 100px !important;
+    height: auto !important;
+    max-height: calc(100vh - 120px) !important;
+    overflow-y: auto !important;
+    padding-bottom: 1em;
+  }
+}
+
+.page__footer {
+  position: static !important;
+  clear: both;
+  margin-top: 2em;
+}
+
+body {
+  margin-bottom: 0 !important;
 }
