@@ -7,6 +7,7 @@ author_profile: true
 
 Educación continua, certificaciones profesionales y capacitación complementaria técnica:
 
+* **[Certificado en Introducción al Análisis Metagenómico](/assets/certificado_metagenomico.pdf)**
 * **[Certificado en Introducción al Análisis Transcriptómico](/assets/certificado_transcriptomica.pdf)**
 * **[Taller de Aprendizaje Automático con R](/assets/aprendizajeR.pdf)**
 * **[Workshop en Tecnologías de Agricultura de Precisión](/assets/taller_precision.pdf)**
